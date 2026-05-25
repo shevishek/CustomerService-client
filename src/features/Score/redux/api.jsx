@@ -77,7 +77,16 @@ Daylyimprovetips: builder.query({
     //   query: (id) => `${id}`,
     //   method: 'GET',
     // }),
-
+AllWeekCalls: builder.query({
+  // יוצאים מ-score ונכנסים ל-operator
+  query: (id) => `../operator/GetAllWeekScore/${id}`, 
+  providesTags: ['Score'],
+}), 
+AllDayCalls: builder.query({
+  // יוצאים מ-score ונכנסים ל-operator
+  query: (id) => `../operator/GetAlldayScore/${id}`, 
+  providesTags: ['Score'],
+}), 
   }),
 });
 
@@ -90,6 +99,8 @@ export const {
   useMonthlyImprovementQuery,
   useDaylyScoreQuery,
   useDaylyimprovetipsQuery,
-  useWeeklyScoreQuery
+  useWeeklyScoreQuery,
+  useAllDayCallsQuery,
+  useAllWeekCallsQuery
 //   useGetOperatorCallsQuery 
 } = scoreApi;

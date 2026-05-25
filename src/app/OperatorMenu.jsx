@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LogIn, LogOut, Phone, Award, BarChart2 } from 'lucide-react';
+import { LogIn, LogOut, Phone, Award, BarChart2,Building2 } from 'lucide-react';
 
 const OperatorMenu = () => {
   const location = useLocation();
@@ -37,15 +37,21 @@ const OperatorMenu = () => {
           <span>השיחות שלי</span>
         </Link>
         
-        <Link to="/calls-scored" style={linkStyle("/calls-scored")}>
+        {/* <Link to="/calls-scored" style={linkStyle("/calls-scored")}>
           <Award size={18} />
           <span>שיחות כולל ציון</span>
-        </Link>
+        </Link> */}
         
         <Link to="/monthlygraf" style={linkStyle("/monthlygraf")}>
           <BarChart2 size={18} />
           <span>מרכז הביצועים</span>
         </Link>
+
+         <Link to="/OperatorDetails" style={linkStyle("/OperatorDetails")}>
+          <Building2 size={18} />
+          <span>עריכת פרטי משתמש</span>
+        </Link>
+
 
         <div style={{ margin: '16px 12px', borderTop: '1px solid #334155', paddingTop: '16px' }}></div>
 

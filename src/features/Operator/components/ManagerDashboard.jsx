@@ -5,9 +5,9 @@ import { useSelector } from 'react-redux';
 import { 
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer 
 } from 'recharts';
-import { Award, Clock, Smile, MessageSquare, Calendar } from 'lucide-react';
+import { Award, Clock, Smile, MessageSquare, Calendar ,Printer} from 'lucide-react';
 // ייבוא רכיבי Material UI שהיו חסרים בקוד המקור
-import { Box, CircularProgress, Alert } from '@mui/material'; 
+import { Box, CircularProgress, Alert,Button } from '@mui/material'; 
 import './ManagerDashboard.css';
 
 const ManagerDashboard = ({ companyId: propId, name: propName }) => {
@@ -88,6 +88,11 @@ const totalWeeklyCalls = React.useMemo(() => {
 //   console.log("imporvementtips",tipsData)
   console.log("weekaverage",weeklyData)
 
+   // פונקציית הדפסה
+  const handlePrint = () => {
+    window.print();
+  };
+  
   if (isLoading||isWeekLoading) return (
     <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
       <CircularProgress />
@@ -120,9 +125,22 @@ const totalWeeklyCalls = React.useMemo(() => {
             <h1 className="title-main">שלוחת {nameCompanyData?.companyName ||"לא מחובר"}</h1>
             <p className="subtitle">שלום {companyName},הנה סיכום הביצועים של שלוחתך.</p>
           </div>
-          <div className="date-badge">
-             <Calendar size={20} color="blue"/>
-             <span className="font-medium">{new Date().toLocaleDateString('he-IL')}</span>
+          {/* קונטיינר לכפתורים והתאריך */}
+          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+            {/* כפתור הדפסה חדש עם מחלקה ייעודית להסתרה בהדפסה */}
+            <Button 
+              className="no-print" 
+              variant="outlined" 
+              startIcon={<Printer size={18} />}
+              onClick={handlePrint}
+              sx={{ borderColor: '#6366f1', color: '#6366f1', '&:hover': { borderColor: '#4f46e5', backgroundColor: '#eef2ff' } }}            
+            >
+            </Button>
+
+            <div className="date-badge" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+               <Calendar size={20} color="blue"/>
+               <span className="font-medium">{new Date().toLocaleDateString('he-IL')}</span>
+            </div>
           </div>
         </div>
 
@@ -193,7 +211,7 @@ const totalWeeklyCalls = React.useMemo(() => {
                   <Tooltip contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)'}} />
                   <Area type="monotone" dataKey="score" stroke="#6366f1" strokeWidth={4} fillOpacity={1} fill="url(#colorScore)" />
                 </AreaChart> */}
-                <AreaChart data={performanceData}>
+                <AreaChart data={performanceData} margin={{ right: 20, left: 20,top:20,bottom:5}}>
     <defs>
       {/* הגדרות gradients לכל פרמטר */}
       <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
@@ -211,8 +229,14 @@ const totalWeeklyCalls = React.useMemo(() => {
     </defs>
     
     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
-    <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{fill: '#94A3B8'}} dy={10} />
-    <YAxis hide domain={[0, 100]} />
+<XAxis 
+  dataKey="day" 
+  interval={0} // <--- השורה שמכריחה להציג את כל הימים
+  axisLine={false} 
+  tickLine={false} 
+  tick={{ fill: '#94A3B8', fontSize: '11px' }} // מומלץ להקטין מעט את הפונט כדי שלא יתנגשו
+  dy={10} 
+/>    <YAxis hide domain={[0, 100]} />
     <Tooltip contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)'}} />
     
     {/* גרף ציון כללי - סגול */}

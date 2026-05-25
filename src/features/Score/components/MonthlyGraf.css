@@ -1,0 +1,45 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  html, body {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .dashboard-container {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  /* עיצוב כרטיסיות הגרף בהדפסה ומניעת חיתוך שלהן באמצע דף */
+  .print-card {
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+    border: 1px solid #e0e0e0 !important;
+    margin-bottom: 30px !important;
+    padding: 24px !important;
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    /* מניעת חיתוך כרטיסיית הגרף בין דפים (אם אין מקום היא תרד שלמה לעמוד הבא) */
+    page-break-inside: avoid !important; 
+    break-inside: avoid !important;
+  }
+
+  /* ביטול הצללות של רכיבי Material UI בהדפסה */
+  .MuiPaper-root {
+    box-shadow: none !important;
+  }
+}

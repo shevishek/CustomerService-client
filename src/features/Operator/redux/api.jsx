@@ -2,7 +2,17 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const operatorApi = createApi({
   reducerPath: 'operatorApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://localhost:7124/api/Operator/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://localhost:7124/api/Operator/' ,prepareHeaders: (headers, { getState }) => {
+      // 1. שליפת הטוקן מתוך ה-Redux State (תתאימי את הנתיב למבנה הסטייט אצלך, למשל state.auth.token)
+      const token = getState().auth?.token || localStorage.getItem('token'); 
+
+      // 2. אם קיים טוקן, נצמיד אותו ל-Header תחת המבנה של Bearer
+      if (token) {
+        headers.set('authorization', `Bearer ${token}`);
+      }
+      
+      return headers;
+    },}),
   
   // הגדרת "תגים" - זה עוזר ל-RTK לדעת מתי לרענן את הנתונים
   tagTypes: ['Operator'], 
@@ -14,7 +24,10 @@ export const operatorApi = createApi({
       query: () => '', 
       providesTags: ['Operator'], // הקריאה הזו "מספקת" נתוני מפעילים
     }),
-
+ GetOperatorById: builder.query({
+      query: (id) => `${id}`,
+      providesTags: ['Operator'], // הקריאה הזו "מספקת" נתוני מפעילים
+    }),
     // 2. הוספת מפעיל חדש
     addOperator: builder.mutation({
       query: (newOperator) => ({
@@ -59,5 +72,6 @@ export const {
   useAddOperatorMutation, 
   useDeleteOperatorMutation, 
   useUpdateOperatorMutation, 
-  useGetOperatorCallsQuery 
+  useGetOperatorCallsQuery,
+  useGetOperatorByIdQuery
 } = operatorApi;

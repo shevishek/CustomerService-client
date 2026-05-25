@@ -15,6 +15,7 @@ import MonthlyGraf from './features/Score/components/MonthlyGraf'
 import AgentDashboard from './features/Score/components/AgentDashboard'
 import ManagerDashboard from './features/Operator/components/ManagerDashboard'
 import SingalCompany from './features/company/components/SingalCompany'
+import SingalOperator from './features/Operator/components/SingalOperator'
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
           <Route path="/calls" element={<AgentDashboard/>} />
           <Route path="/ManagerDashboard" element={<ManagerDashboard/>} />
           <Route path="/CompanyInManager" element={<SingalCompany/>} />
+          <Route path="/OperatorDetails" element={<SingalOperator/>} />
           </Route>
         </Routes>
       </div>

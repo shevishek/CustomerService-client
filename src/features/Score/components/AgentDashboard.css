@@ -1,4 +1,6 @@
-/* הגדרות כלליות */
+/* ==========================================================================
+   1. עיצוב למסך הרגיל (החזרת העיצוב המקורי והיפה שלך)
+   ========================================================================== */
 .dashboard-page {
     min-height: 100vh;
     background-color: #F1F5F9;
@@ -9,11 +11,12 @@
 .container-center {
     max-width: 1280px;
     margin: 0 auto;
+    width: 100%;
 }
 
 /* Header */
 .header-flex {
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-start;
@@ -23,8 +26,8 @@
 
 @media (min-width: 768px) {
     .header-flex {
-        flex-direction: row;
-        align-items: center;
+        flex-direction: row !important;
+        align-items: center !important;
     }
 }
 
@@ -54,15 +57,21 @@
 
 /* Stats Grid */
 .stats-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; /* ברירת מחדל למובייל */
+    gap: 1rem;
     margin-bottom: 2rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .stats-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(5, 1fr) !important; /* 5 כרטיסים במסך רחב */
     }
 }
 
@@ -72,7 +81,7 @@
     border-radius: 1rem;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     border: 1px solid #F8FAFC;
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: space-between;
     transition: transform 0.3s ease;
@@ -84,14 +93,15 @@
 
 /* Main Content Layout */
 .main-layout {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
     gap: 2rem;
+    margin-top: 2rem;
 }
 
 @media (min-width: 1024px) {
     .main-layout {
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: 2fr 1fr !important; /* חלוקה של 2 ל-1 במסך גדול */
     }
 }
 
@@ -132,4 +142,122 @@
     background-color: #6366f1;
     height: 100%;
     box-shadow: 0 0 8px rgba(99,102,241,0.6);
+}
+
+/* ==========================================================================
+   2. חוקי הדפסה מקצועיים (מופעלים רק ב-Print/PDF)
+   ========================================================================== */
+/* ==========================================================================
+   2. חוקי הדפסה מקצועיים ומותאמים לעמוד A4 יחיד
+   ========================================================================== */
+@media print {
+  
+  /* הסרת אלמנטים חיצוניים, תפריטים וכפתורים */
+  aside, nav, [class*="sidebar"], [class*="Sidebar"], .no-print, button, .MuiButton-root {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* הגדרת גוף העמוד בצורה נקייה ורחבה למקסימום */
+  body, html, #root, main, [class*="main-content"], [class*="app-container"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* 💡 הטריק המרכזי: הקטנה חכמה ופרופורציונלית של כל תוכן הדאשבורד */
+  .dashboard-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    height: auto !important;
+    
+    /* מקטין את כל תוכן העמוד ב-20% כך שנכנסים גם הצדדים וגם הלמטה */
+    transform: scale(0.8) !important;
+    transform-origin: top right !important; /* נקודת עיגון לימין בגלל עברית */
+  }
+
+  .container-center {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* סיקור כרטיסי המידע (Stats) בשורה אחת קומפקטית */
+  .stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important; /* חלוקה קשיחה ל-5 טורים */
+    gap: 10px !important;
+    margin-bottom: 25px !important;
+    width: 100% !important;
+  }
+
+  .stat-card {
+    padding: 12px 8px !important; /* כיווץ קל של הפדינג הפנימי */
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+    background-color: #ffffff !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* ביטול מבנה הצידה והזרמת האלמנטים מלמעלה למטה באופן מלא */
+  .main-layout {
+    display: block !important; 
+    width: 100% !important;
+    margin-top: 20px !important;
+  }
+
+  /* התאמת כרטיס הגרף */
+  .chart-card {
+    width: 100% !important;
+    margin-bottom: 25px !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* הגדרת גובה קבוע לגרף שלא ישבר */
+  .chart-card > div:last-child {
+    height: 280px !important;
+    width: 100% !important;
+  }
+
+  /* כרטיסי הטיפים והיעדים */
+  .insights-card {
+    width: 100% !important;
+    margin-bottom: 20px !important;
+    border: 1px solid #CBD5E1 !important;
+    border-right: 4px solid #6366f1 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+  }
+
+  .target-card {
+    width: 100% !important;
+    background-color: #1E293B !important; 
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* הגדרות גודל עמוד ושוליים קשיחים למדפסת */
+  @page {
+    size: A4 portrait;
+    margin: 10mm 15mm 10mm 15mm; /* הגדרת שוליים מדויקת בכל הקצוות */
+  }
 }

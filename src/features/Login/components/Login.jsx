@@ -38,16 +38,16 @@ const Login = () => {
         // 4. ניתוב לפי התפקיד
         switch(role) {
           case "SystemManager":
-            navigate("/systemmanagerarea"); // עמוד רשימת מפעילים
+            navigate("/ManagerDashboard"); // עמוד רשימת מפעילים
             break;
           case "Admin":
-            navigate("/managerarea"); // עמוד רשימת חברות
+            navigate("/ManagerDashboard"); // עמוד רשימת חברות
             break;
           case "Operator":
-            navigate("/personalarea"); // אזור אישי
+            navigate("/calls"); // אזור אישי
             break;
           default:
-            navigate("/personalarea"); // ברירת מחדל
+            navigate("/login"); // ברירת מחדל
         }
       }
     } catch (err) {
