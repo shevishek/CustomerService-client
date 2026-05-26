@@ -11,8 +11,17 @@ import { Award, Clock, Smile, MessageSquare, Calendar, Phone, Percent, Printer }
 import { Box, CircularProgress, Alert, Button } from '@mui/material';
 import './AgentDashboard.css';
 
-
-
+const renderAvgBadge = (isAbove) => {
+  if (isAbove === undefined || isAbove === null) return null;
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px', fontSize: '12px', fontWeight: '500' }}>
+      <span style={{ display: 'inline-block', width: '12px', height: '12px', borderRadius: '2px', backgroundColor: isAbove ? '#22c55e' : '#ef4444' }} />
+      <span style={{ color: isAbove ? '#16a34a' : '#dc2626' }}>
+        {isAbove ? 'גבוה מהממוצע' : 'נמוך מהממוצע'}
+      </span>
+    </div>
+  );
+};
 const AgentDashboard = ({ operatorId: propId, name: propName }) => {
 
   const reduxId = useSelector((state) => state.auth?.operator?.operatorId);
@@ -20,12 +29,9 @@ const AgentDashboard = ({ operatorId: propId, name: propName }) => {
   const currentId = propId || reduxId;
 
 
-
   const reduxName = useSelector((state) => state.auth?.operator?.firstName || "נציג/ה");
 
   const userName = propName || reduxName;
-
-
 
   const { data: tipsData, isLoading: isTipsLoading, isError: isTipsError } = useDaylyimprovetipsQuery(currentId, { skip: !currentId });
 
@@ -33,15 +39,11 @@ const AgentDashboard = ({ operatorId: propId, name: propName }) => {
 
   const { data: weeklyData, isLoading: isWeekLoading, isError: isErrorLoading } = useWeeklyScoreQuery(currentId, { skip: !currentId });
 
-
-
   const daiesTranslations = {
 
     0: "יום ראשון", 1: "יום שני", 2: "יום שלישי", 3: "יום רביעי", 4: "יום חמישי", 5: "יום שישי", 6: "שבת"
 
   };
-
-
 
   const performanceData = React.useMemo(() => {
 
@@ -69,8 +71,6 @@ const AgentDashboard = ({ operatorId: propId, name: propName }) => {
 
   }, [weeklyData]);
 
-
-
   const totalWeeklyCalls = React.useMemo(() => {
 
     if (!weeklyData || !Array.isArray(weeklyData)) return 0;
@@ -93,14 +93,12 @@ const AgentDashboard = ({ operatorId: propId, name: propName }) => {
 
   }, [rawData]);
 
-  // פונקציית הדפסה
-
+  // print function
   const handlePrint = () => {
 
     window.print();
 
   };
-
   if (isLoading || isTipsLoading || isWeekLoading) return (
 
     <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
@@ -118,86 +116,70 @@ const AgentDashboard = ({ operatorId: propId, name: propName }) => {
       <Alert severity="error">שגיאה בטעינת הנתונים</Alert>
 
     </Box>
-
   );
-
   const tipTranslations = {
-
     0: "היית נהדר כל הכבוד!", 1: "דבר ברור יותר", 2: "היה סבלני עם הלקוח ",
 
     3: "הקפד על דיבור ברור וזמן שיחה", 4: "ודא שסגרת את הפנייה כראוי", 5: "הקפד על בהירות והסבר ללקוח",
-
   };
-
   return (
-
     <div className="dashboard-page" dir="rtl">
-
-      <div className="container-center">
-      
+      <div className="container-center">      
         {/* Header */}
-
        <div className="header-flex">
           <div>
-
             <h1 className="title-main">האזור האישי שלי</h1>
-
             <p className="subtitle">שלום {userName}, הנה סיכום הביצועים שלך.</p>
-
-          </div>
-        
+          </div>        
           {/* קונטיינר לכפתורים והתאריך */}
-
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-
             {/* כפתור הדפסה חדש עם מחלקה ייעודית להסתרה בהדפסה */}
-
             <Button
-
               className="no-print"
-
               variant="outlined"
-
               startIcon={<Printer size={18} />}
-
               onClick={handlePrint}
-
               sx={{ borderColor: '#6366f1', color: '#6366f1', '&:hover': { borderColor: '#4f46e5', backgroundColor: '#eef2ff' } }}
-
             >
-
               הדפס דוח
-
             </Button>
-
-
-
             <div className="date-badge" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-
                <Calendar size={20} color="blue"/>
-
                <span className="font-medium">{new Date().toLocaleDateString('he-IL')}</span>
-
             </div>
-
           </div>
-
         </div>
-
-
-
         {/* Stats Grid */}
-
 <div className="stats-grid">
           <StatCard title="שיחות היו היום" value={latestStats?.sumDailyCalls || "0"} trend="סה''כ שיחות נכנסות" icon={<Phone size={28} />} color="blue" />
 
-          <StatCard title="ציון גובה טון" value={Number(latestStats?.operatorToneScore || "0").toFixed(2)} trend={latestStats?.operatorToneScore > 80 ? "עומד ביעד" : "טעון שיפור"} icon={<Award size={28} />} color="indigo" />
+          <StatCard title="ציון גובה טון" value={Number(latestStats?.operatorToneScore || "0").toFixed(2)} trend={
+      <div>
+        <div>{latestStats?.operatorToneScore > 80 ? "עומד ביעד" : "טעון שיפור"}</div>
+        {renderAvgBadge(latestStats?.isToneAboveCompanyAvg)}
+      </div>
+    } icon={<Award size={28} />} color="indigo" />
 
-          <StatCard title="פתרון קונפליקטים" value={Number(latestStats?.conflictResolutionScore || "--:--").toFixed(2)} trend="ממוצע יומי" icon={<Clock size={28} />} color="emerald" />
+          <StatCard title="פתרון קונפליקטים" value={Number(latestStats?.conflictResolutionScore || "--:--").toFixed(2)} trend={
+      <div>
+        <div>ממוצע יומי</div>
+        {renderAvgBadge(latestStats?.isConflictAboveCompanyAvg)}
+      </div>
+    } icon={<Clock size={28} />} color="emerald" />
 
-          <StatCard title="זמן טיפול (AHT)" value={`${Number(latestStats?.professionalismScore || 0).toFixed(2)}%`} trend="על סמך שיחות אחרונות" icon={<Smile size={28} />} color="amber" />
+          <StatCard title="זמן טיפול (AHT)" value={`${Number(latestStats?.professionalismScore || 0).toFixed(2)}%`} trend={
+      <div>
+        <div>על סמך שיחות אחרונות</div>
+        {renderAvgBadge(latestStats?.isProfessionalismAboveCompanyAvg)}
+      </div>
+    } icon={<Smile size={28} />} color="amber" />
 
-          <StatCard title="ממוצע כללי" value={`${Number(latestStats?.overallScore || 0).toFixed(2)}%`} trend="על סמך שיחות אחרונות" icon={<Percent size={28} />} color="Teal" />
+          <StatCard title="ממוצע כללי" value={`${Number(latestStats?.overallScore || 0).toFixed(2)}%`} trend={
+      <div>
+        <div>על סמך שיחות אחרונות</div>
+        {renderAvgBadge(latestStats?.isOverallAboveCompanyAvg)}
+      </div>
+    } icon={<Percent size={28} />} color="Teal" />
 
         </div>
 
@@ -239,47 +221,25 @@ const AgentDashboard = ({ operatorId: propId, name: propName }) => {
                     <linearGradient id="colorTone" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#10b981" stopOpacity={0.1}/><stop offset="95%" stopColor="#10b981" stopOpacity={0}/></linearGradient>
 
                     <linearGradient id="colorConflict" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#f59e0b" stopOpacity={0.1}/><stop offset="95%" stopColor="#f59e0b" stopOpacity={0}/></linearGradient>
-
                   </defs>
-
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
-
                   <XAxis dataKey="day" interval={0} axisLine={false} tickLine={false} tick={{ fill: '#94A3B8', fontSize: '11px' }} dy={10} />
-
                   <YAxis hide domain={[0, 100]} />
-
                   <Tooltip contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)'}} />
-
                   <Area type="monotone" dataKey="score" stroke="#6366f1" strokeWidth={3} fillOpacity={1} fill="url(#colorScore)" name="ציון כללי" />
-
                   <Area type="monotone" dataKey="operatorToneScore" stroke="#10b981" strokeWidth={2} fillOpacity={1} fill="url(#colorTone)" name="טון נציג" />
-
                   <Area type="monotone" dataKey="conflictResolutionScore" stroke="#f59e0b" strokeWidth={2} fillOpacity={1} fill="url(#colorConflict)" name="פתרון קונפליקטים" />
-
                   <Area type="monotone" dataKey="professionalismScore" stroke="#3b82f6" strokeWidth={2} fillOpacity={0} name="מקצועיות" />
-
                 </AreaChart>
-
               </ResponsiveContainer>
-
             </div>
-
           </div>
-
-
-
           {/* Insights Column */}
-
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-
             <div className="insights-card">
-
               <h3 style={{ fontWeight: 'bold', color: '#1E293B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-
                 <MessageSquare size={18} color="#6366f1" /> טיפים לשיפור היום
-
               </h3>
-
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
 
                 {tipsData && tipsData.length > 0 ? (
@@ -297,21 +257,14 @@ const AgentDashboard = ({ operatorId: propId, name: propName }) => {
                       </li>
 
                     );
-
                   })
-
                 ) : (
 
                   <li style={{ fontSize: '0.875rem', color: '#94A3B8' }}>אין טיפים חדשים כרגע, המשך בעבודה הטובה!</li>
 
                 )}
-
               </ul>
-
-            </div>
-
-           
-
+            </div>        
             <div className="target-card">
 
               <h3 style={{ fontWeight: 'bold', marginBottom: '0.5rem', margin: 0 }}>היעד השבועי שלך</h3>

@@ -2,7 +2,16 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const companyApi = createApi({
   reducerPath: 'companyApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://localhost:7124/api/Company/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://localhost:7124/api/Company/' ,prepareHeaders: (headers, { getState }) => {
+    // אנחנו מושכים את הטוקן ישירות מתוך ה-authSlice שרשום ב-Store!
+    const token = getState().auth.token;
+
+    if (token) {
+      headers.set('Authorization', `Bearer ${token}`);
+    }
+
+    return headers;
+  },}),
   
   // הגדרת "תגים" - זה עוזר ל-RTK לדעת מתי לרענן את הנתונים
   tagTypes: ['company'], 

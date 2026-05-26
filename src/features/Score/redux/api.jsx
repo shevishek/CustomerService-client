@@ -2,7 +2,16 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const scoreApi = createApi({
   reducerPath: 'scoreApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://localhost:7124/api/score/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://localhost:7124/api/score/',prepareHeaders: (headers, { getState }) => {
+    // אנחנו מושכים את הטוקן ישירות מתוך ה-authSlice שרשום ב-Store!
+    const token = getState().auth.token;
+
+    if (token) {
+      headers.set('Authorization', `Bearer ${token}`);
+    }
+
+    return headers;
+  }, }),
   
   // הגדרת "תגים" - זה עוזר ל-RTK לדעת מתי לרענן את הנתונים
   tagTypes: ['Score'], 
